@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MQB - MAYO Q BANK</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+    body{background:#f3f7ff;color:#111827}
+    header{background:linear-gradient(135deg,#2563eb,#0f172a);color:white;padding:18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+    .logo{font-size:23px;font-weight:800}
+    .logo span{display:block;font-size:12px;font-weight:500;letter-spacing:1px}
+    button{border:0;cursor:pointer;font-weight:700}
+    .top-btn{background:white;color:#2563eb;padding:10px 16px;border-radius:30px}
+    .hero{background:white;text-align:center;padding:55px 18px}
+    .hero h1{font-size:34px;color:#0f172a;margin-bottom:12px}
+    .hero p{font-size:17px;color:#475569;line-height:1.6;max-width:700px;margin:auto}
+    .main-btn{background:#2563eb;color:white;padding:14px 24px;border-radius:30px;margin-top:24px;font-size:16px}
+    .section{max-width:1100px;margin:auto;padding:38px 18px}
+    .section h2{text-align:center;font-size:28px;margin-bottom:24px;color:#0f172a}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border-radius:18px;padding:24px;text-align:center;box-shadow:0 10px 25px rgba(37,99,235,.09)}
+    .card h3{color:#2563eb;margin-bottom:10px}
+    .card p{color:#64748b;line-height:1.5}
+    .price{font-size:32px;font-weight:900;margin:14px 0;color:#0f172a}
+    .card button{background:#2563eb;color:white;padding:12px 18px;border-radius:24px;margin-top:14px}
+    .dashboard{display:none;background:white;border-radius:20px;padding:24px;box-shadow:0 10px 25px rgba(0,0,0,.08)}
+    .dash-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+    .logout{background:#ef4444;color:white;padding:11px 16px;border-radius:10px}
+    .upload{background:#eff6ff;border:2px dashed #2563eb;border-radius:18px;text-align:center;padding:25px;margin-bottom:20px}
+    input,textarea,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;margin-top:9px}
+    form{display:grid;gap:10px;margin-bottom:22px}
+    form button{background:#2563eb;color:white;padding:13px;border-radius:10px}
+    .q-list{display:grid;gap:14px}
+    .q-item{background:#f8fafc;border-left:5px solid #2563eb;padding:16px;border-radius:12px}
+    .q-item p{margin-top:6px}
+    .delete{background:#ef4444;color:white;padding:8px 12px;border-radius:8px;margin-top:10px}
+    .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.7);z-index:100;justify-content:center;align-items:center;padding:18px}
+    .modal-box{background:white;width:100%;max-width:420px;border-radius:20px;padding:26px;position:relative}
+    .close{position:absolute;right:17px;top:12px;font-size:26px;cursor:pointer}
+    .modal-box h2{margin-bottom:16px}
+    .modal-box button{background:#2563eb;color:white;padding:13px;width:100%;border-radius:10px;margin-top:5px}
+    footer{text-align:center;color:#64748b;padding:24px}
+    @media(max-width:768px){
+      header{flex-direction:column;gap:10px}
+      .hero h1{font-size:28px}
+      .grid{grid-template-columns:1fr}
+      .section h2{font-size:24px}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">MQB <span>MAYO Q BANK</span></div>
+  <button class="top-btn" onclick="openModal()">Login / Signup</button>
+</header>
+
+<section class="hero">
+  <h1>MQB — MAYO Q BANK</h1>
+  <p>A mobile-friendly question bank app for medical students. Add MCQs, explanations, subjects, and sell access through subscription plans.</p>
+  <button class="main-btn" onclick="openModal()">Open Demo App</button>
+</section>
+
+<section class="section">
+  <h2>What MQB Can Do</h2>
+  <div class="grid">
+    <div class="card"><h3>MCQ Bank</h3><p>Add medical exam questions with options and explanations.</p></div>
+    <div class="card"><h3>Subscriptions</h3><p>Show monthly, yearly, and premium plans for students.</p></div>
+    <div class="card"><h3>Mobile App Feel</h3><p>Students can open it on phone and add it to home screen.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Subscription Plans</h2>
+  <div class="grid">
+    <div class="card"><h3>Monthly</h3><div class="price">Rs 2,999</div><p>30 days access.</p><button onclick="subscribe('Monthly')">Subscribe</button></div>
+    <div class="card"><h3>Yearly</h3><div class="price">Rs 19,999</div><p>Full year access.</p><button onclick="subscribe('Yearly')">Subscribe</button></div>
+    <div class="card"><h3>Premium</h3><div class="price">Rs 29,999</div><p>MCQs + explanations + mock exams.</p><button onclick="subscribe('Premium')">Subscribe</button></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="dashboard" id="dashboard">
+    <div class="dash-top">
+      <h2>MQB Admin Dashboard</h2>
+      <button class="logout" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="upload">
+      <h3>Upload Question Bank File</h3>
+      <p>Demo only: select PDF, DOCX, CSV, or image file.</p>
+      <input type="file" id="fileInput">
+      <p id="fileName"></p>
+    </div>
+
+    <form onsubmit="addQuestion(event)">
+      <input id="subject" placeholder="Subject e.g. Medicine / Surgery / Pediatrics" required>
+      <textarea id="question" placeholder="Enter MCQ question" required></textarea>
+      <input id="optionA" placeholder="Option A" required>
+      <input id="optionB" placeholder="Option B" required>
+      <input id="optionC" placeholder="Option C" required>
+      <input id="optionD" placeholder="Option D" required>
+      <select id="correct" required>
+        <option value="">Select correct answer</option>
+        <option>A</option><option>B</option><option>C</option><option>D</option>
+      </select>
+      <textarea id="explanation" placeholder="Explanation" required></textarea>
+      <button type="submit">Add Question</button>
+    </form>
+
+    <h3>Saved Questions</h3>
+    <div class="q-list" id="questionList"></div>
+  </div>
+</section>
+
+<div class="modal" id="authModal">
+  <div class="modal-box">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2>Login / Signup</h2>
+    <input id="name" placeholder="Full Name">
+    <input id="email" type="email" placeholder="Email Address">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="login()">Continue</button>
+  </div>
+</div>
+
+<footer>© 2026 MQB — MAYO Q BANK</footer>
+
+<script>
+  const modal=document.getElementById("authModal");
+  const dashboard=document.getElementById("dashboard");
+  const fileInput=document.getElementById("fileInput");
+  const fileName=document.getElementById("fileName");
+  const questionList=document.getElementById("questionList");
+  let questions=JSON.parse(localStorage.getItem("mqb_questions"))||[];
+
+  function openModal(){modal.style.display="flex"}
+  function closeModal(){modal.style.display="none"}
+
+  function login(){
+    const name=document.getElementById("name").value.trim();
+    const email=document.getElementById("email").value.trim();
+    const password=document.getElementById("password").value.trim();
+    if(!name||!email||!password){alert("Please fill all fields.");return}
+    localStorage.setItem("mqb_user",JSON.stringify({name,email}));
+    closeModal();
+    showDashboard();
+  }
+
+  function logout(){
+    localStorage.removeItem("mqb_user");
+    dashboard.style.display="none";
+    alert("Logged out.");
+  }
+
+  function showDashboard(){
+    dashboard.style.display="block";
+    dashboard.scrollIntoView({behavior:"smooth"});
+    renderQuestions();
+  }
+
+  function subscribe(plan){
+    alert(plan+" plan selected. Real payment system can be added later.");
+    openModal();
+  }
+
+  fileInput.addEventListener("change",function(){
+    if(fileInput.files.length>0){fileName.textContent="Selected file: "+fileInput.files[0].name}
+  });
+
+  function addQuestion(event){
+    event.preventDefault();
+    const q={
+      subject:document.getElementById("subject").value,
+      question:document.getElementById("question").value,
+      optionA:document.getElementById("optionA").value,
+      optionB:document.getElementById("optionB").value,
+      optionC:document.getElementById("optionC").value,
+      optionD:document.getElementById("optionD").value,
+      correct:document.getElementById("correct").value,
+      explanation:document.getElementById("explanation").value
+    };
+    questions.push(q);
+    localStorage.setItem("mqb_questions",JSON.stringify(questions));
+    event.target.reset();
+    renderQuestions();
+  }
+
+  function renderQuestions(){
+    questionList.innerHTML="";
+    if(questions.length===0){questionList.innerHTML="<p>No questions added yet.</p>";return}
+    questions.forEach((q,i)=>{
+      const div=document.createElement("div");
+      div.className="q-item";
+      div.innerHTML=`
+        <h4>${i+1}. ${q.subject}</h4>
+        <p><b>Q:</b> ${q.question}</p>
+        <p>A. ${q.optionA}</p>
+        <p>B. ${q.optionB}</p>
+        <p>C. ${q.optionC}</p>
+        <p>D. ${q.optionD}</p>
+        <p><b>Correct:</b> ${q.correct}</p>
+        <p><b>Explanation:</b> ${q.explanation}</p>
+        <button class="delete" onclick="deleteQuestion(${i})">Delete</button>`;
+      questionList.appendChild(div);
+    });
+  }
+
+  function deleteQuestion(i){
+    questions.splice(i,1);
+    localStorage.setItem("mqb_questions",JSON.stringify(questions));
+    renderQuestions();
+  }
+
+  window.onload=function(){
+    if(localStorage.getItem("mqb_user"))showDashboard();
+    if("serviceWorker" in navigator){navigator.serviceWorker.register("service-worker.js");}
+  }
+</script>
+</body>
+</html>

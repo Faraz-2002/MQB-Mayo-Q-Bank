@@ -1,0 +1,10 @@
+{
+  "name": "MQB - MAYO Q BANK",
+  "short_name": "MQB",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f3f7ff",
+  "theme_color": "#2563eb",
+  "description": "MAYO Q BANK question bank subscription app",
+  "icons": []
+}
